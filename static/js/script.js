@@ -7,9 +7,9 @@ Regla: La Función Principal debe mostrar el total a pagar con un signo de peso 
 function calcularDescuento(monto) {
 
     if (monto > 70000) {
-        return monto * 0.085;
+        return monto * 0.85;
     } else {
-        return monto * 0.095;
+        return monto * 0.95;
     }
 
 }
@@ -36,21 +36,17 @@ Regla: El resultado debe mostrarse como una lista ordenada en el HTML. <ol>
  */
 
 
-let pacientes = ["Carlos", "María", "Diego"];
+let pacientes = ["Joaquin", "Elizabeth", "Elisa"];
 
 function moduloSalud() {
     let nombre = document.getElementById("input2").value;
-
-    if (nombre !== "") {
+    if (!nombre !== "") {
         pacientes.push(nombre);
     }
-
     let lista = "<ol>";
-
     for (let i = 0; i < pacientes.length; i++) {
         lista += "<li>Paciente " + (i + 1) + ": " + pacientes[i] + "</li>";
     }
-
     lista += "</ol>";
     document.getElementById("result2").innerHTML = lista;
     document.getElementById("container2").classList.remove("d-none");
@@ -58,23 +54,24 @@ function moduloSalud() {
 
 function urgencia() {
     let nombre = document.getElementById("input2").value;
-
     if (nombre !== "") {
         pacientes.unshift(nombre);
     }
-    
-    moduloSalud();
+    let lista = "<ol>";
+    for (let i = 0; i < pacientes.length; i++) {
+        lista += "<li>Paciente " + (i + 1) + ": " + pacientes[i] + "</li>";
+    }
+    lista += "</ol>";
+    document.getElementById("result2").innerHTML = lista;
+    document.getElementById("container2").classList.remove("d-none");
 }
-
 /* 3. Módulo de Subsidios: Buscador de Beneficiarios (Ciclos e If)
 Verificar si un RUT o nombre está en el listado de entrega de beneficios.
 Lógica: Tener un arreglo con al menos 6 nombres. Usar un ciclo for para buscar si el dato ingresado existe en la lista.
 Regla: La función debe devolver "Beneficiario Verificado" o "No registrado".
  */
 
-/* MODULO SUBSIDIO */
-let beneficiarios =
-    ["Juan", "María", "Pedro", "Ana", "Luis", "Sofía"];
+let beneficiarios = ["Juan", "22-304-669-0", "Marcelo", "24-550-465-2", "Daniel", "23-493-693-0", "Ignacio", "23-450-243-0", "Luis", "21-645-341-0", "Akon", "22-432-698-1"];
 
 function verificar(nombre) {
 
