@@ -16,12 +16,8 @@
     <!-- Encabezado -->
     <header>
         <nav class="navbar bg-body-tertiary">
-            <div class="container-fluid">
+            <div class="container-fluid  justify-content-center">
                 <a class="navbar-brand">Evaluación JS</a>
-                <form class="d-flex" role="search">
-                    <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search" />
-                    <button class="btn btn-outline-success" type="submit">Search</button>
-                </form>
             </div>
         </nav>
 
@@ -48,6 +44,7 @@
                     <input type="text" class="form-control mb-3" id="input2" placeholder="Ingrese un nombre">
                     <p class="card-text">Modulo de Salud</p>
                     <button class="btn btn-primary" onclick="moduloSalud()">Ejecutar</button>
+                    <button class="btn btn-danger" onclick="urgencia()">Urgencia</button>
                     <div id="container2" class="mt-4 d-none">
                         <h5>Resultado</h5>
                         <div id="result2" class="alert alert-success fw-bold"></div>
@@ -62,7 +59,9 @@
                     <input type="text" class="form-control mb-3" id="inputSub" placeholder="Ingrese nombre">
                     <p>Módulo subsidio</p>
                     <button class="btn btn-primary" onclick="moduloSub()">Ejecutar</button>
-                    <div id="result3" class="alert alert-success fw-bold mt-3"></div>
+                    <div id="container3" class="mt-4 d-none">
+                        <div id="result3" class="alert alert-success fw-bold mt-3"></div>
+                    </div>
                 </div>
             </div>
         </main>

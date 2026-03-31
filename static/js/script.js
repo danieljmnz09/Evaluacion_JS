@@ -7,9 +7,9 @@ Regla: La Función Principal debe mostrar el total a pagar con un signo de peso 
 function calcularDescuento(monto) {
 
     if (monto > 70000) {
-        return monto * 0.85;
+        return monto * 0.085;
     } else {
-        return monto * 0.95;
+        return monto * 0.095;
     }
 
 }
@@ -39,22 +39,31 @@ Regla: El resultado debe mostrarse como una lista ordenada en el HTML. <ol>
 let pacientes = ["Carlos", "María", "Diego"];
 
 function moduloSalud() {
-    const input = document.getElementById("input2");
-    const result = document.getElementById("result2");
-    const container = document.getElementById("container2");
-
-    let nombre = input.value.trim();
+    let nombre = document.getElementById("input2").value;
 
     if (nombre !== "") {
-
         pacientes.push(nombre);
-
-        result.textContent = "Próximos a atender: " + pacientes.join(", ");
-
-        container.classList.remove("d-none");
     }
 
-    input.value = "";
+    let lista = "<ol>";
+
+    for (let i = 0; i < pacientes.length; i++) {
+        lista += "<li>Paciente " + (i + 1) + ": " + pacientes[i] + "</li>";
+    }
+
+    lista += "</ol>";
+    document.getElementById("result2").innerHTML = lista;
+    document.getElementById("container2").classList.remove("d-none");
+}
+
+function urgencia() {
+    let nombre = document.getElementById("input2").value;
+
+    if (nombre !== "") {
+        pacientes.unshift(nombre);
+    }
+    
+    moduloSalud();
 }
 
 /* 3. Módulo de Subsidios: Buscador de Beneficiarios (Ciclos e If)
@@ -87,4 +96,6 @@ function moduloSub() {
     document.getElementById("result3").textContent =
         resultado;
     input.value = "";
+    container3.classList.remove("d-none");
+
 }
