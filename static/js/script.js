@@ -1,0 +1,90 @@
+/* 1. Módulo de Tesorería: Pago de Permisos (Cálculos y Retorno)
+El vecino ingresa el monto de su permiso de circulación para saber cuánto pagará tras el descuento municipal.
+Lógica: Si el monto es mayor a $70.000, el descuento es del 15%. Si es menor, es del 5%.
+Regla: La Función Principal debe mostrar el total a pagar con un signo de peso ($).
+ */
+
+function calcularDescuento(monto) {
+
+    if (monto > 70000) {
+        return monto * 0.85;
+    } else {
+        return monto * 0.95;
+    }
+
+}
+
+function moduloT() {
+    let input =
+        document.getElementById("inputTesoreria");
+    let monto =
+        Number(input.value);
+    let total =
+        calcularDescuento(monto);
+    document.getElementById("result1").textContent =
+        "Total a pagar: $" + total;
+    input.value = "";
+    container1.classList.remove("d-none");
+
+}
+
+/* 2. Módulo de Salud: Fila de Vacunación (Arreglos y Prioridad)
+Gestión de nombres en la fila de espera del consultorio local.
+Lógica: * Botón Normal: Agrega el nombre al final de la lista (push).
+Botón Urgencia: Agrega el nombre al inicio de la lista (unshift).
+Regla: El resultado debe mostrarse como una lista ordenada en el HTML. <ol>
+ */
+
+
+let pacientes = ["Carlos", "María", "Diego"];
+
+function moduloSalud() {
+    const input = document.getElementById("input2");
+    const result = document.getElementById("result2");
+    const container = document.getElementById("container2");
+
+    let nombre = input.value.trim();
+
+    if (nombre !== "") {
+
+        pacientes.push(nombre);
+
+        result.textContent = "Próximos a atender: " + pacientes.join(", ");
+
+        container.classList.remove("d-none");
+    }
+
+    input.value = "";
+}
+
+/* 3. Módulo de Subsidios: Buscador de Beneficiarios (Ciclos e If)
+Verificar si un RUT o nombre está en el listado de entrega de beneficios.
+Lógica: Tener un arreglo con al menos 6 nombres. Usar un ciclo for para buscar si el dato ingresado existe en la lista.
+Regla: La función debe devolver "Beneficiario Verificado" o "No registrado".
+ */
+
+/* MODULO SUBSIDIO */
+let beneficiarios =
+    ["Juan", "María", "Pedro", "Ana", "Luis", "Sofía"];
+
+function verificar(nombre) {
+
+    for (let i = 0; i < beneficiarios.length; i++) {
+        if (nombre === beneficiarios[i]) {
+            return "Beneficiario Verificado";
+        }
+    }
+    return "No registrado";
+
+}
+function moduloSub() {
+    let input =
+        document.getElementById("inputSub");
+    let nombre =
+        input.value;
+    let resultado =
+        verificar(nombre);
+    document.getElementById("result3").textContent =
+        resultado;
+    input.value = "";
+}
